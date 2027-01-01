@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="01 ERD" id="01-ERD">
+    <mxGraphModel dx="1776" dy="969" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1050" pageHeight="350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#2563A6;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=left;spacingLeft=12;verticalAlign=top;spacingTop=12;" value="&lt;div style=&quot;font-weight:bold;color:#17365D;font-size:18px;margin-bottom:12px&quot;&gt;users&lt;/div&gt;&lt;div style=&quot;line-height:1.65&quot;&gt;PK  user_id : BIGINT&lt;br&gt;name : VARCHAR(100)&lt;br&gt;email : VARCHAR(150)&lt;br&gt;created_at : DATETIME&lt;/div&gt;" vertex="1">
+          <mxGeometry height="225" width="295" x="20" y="53" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#2563A6;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=left;spacingLeft=12;verticalAlign=top;spacingTop=12;" value="&lt;div style=&quot;font-weight:bold;color:#17365D;font-size:18px;margin-bottom:12px&quot;&gt;orders&lt;/div&gt;&lt;div style=&quot;line-height:1.65&quot;&gt;PK/FK  user_id : BIGINT&lt;br&gt;PK  order_id : BIGINT&lt;br&gt;created_at : DATETIME&lt;br&gt;total_amount : DECIMAL(12,2)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="225" width="295" x="377" y="53" as="geometry" />
+        </mxCell>
+        <mxCell id="items" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#2563A6;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=left;spacingLeft=12;verticalAlign=top;spacingTop=12;" value="&lt;div style=&quot;font-weight:bold;color:#17365D;font-size:18px;margin-bottom:12px&quot;&gt;order_items&lt;/div&gt;&lt;div style=&quot;line-height:1.65&quot;&gt;PK/FK  user_id : BIGINT&lt;br&gt;PK/FK  order_id : BIGINT&lt;br&gt;PK  item_no : INT&lt;br&gt;product_id : BIGINT&lt;br&gt;quantity : INT&lt;br&gt;unit_price : DECIMAL(10,2)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="267" width="295" x="734" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=white;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;" value="Shard key: user_id | PK ghép giúp giữ các quan hệ trong cùng shard" vertex="1">
+          <mxGeometry height="34" width="1020" x="15" y="307" as="geometry" />
+        </mxCell>
+        <mxCell id="a" edge="1" parent="1" source="users" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563A6;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=none;endFill=1;exitX=1.0000;exitY=0.4311;entryX=0.0000;entryY=0.4311;" target="orders" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b" edge="1" parent="1" source="orders" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563A6;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=none;endFill=1;exitX=1.0000;exitY=0.4311;entryX=0.0000;entryY=0.4494;" target="items" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 AWS Architecture" id="02-AWS-Architecture">
+    <mxGraphModel dx="1431" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1120" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cloud" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#17365D;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="&amp;nbsp; &amp;nbsp;AWS Cloud | us-east-1" vertex="1">
+          <mxGeometry height="745" width="930" x="165" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F7FAFE;strokeColor=#2563A6;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="VPC 10.0.0.0/16" vertex="1">
+          <mxGeometry height="530" width="886" x="187" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="azA" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#819AAD;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="Availability Zone A (cùng AZ khi benchmark)" vertex="1">
+          <mxGeometry height="475" width="585" x="205" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="azB" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#819AAD;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="Availability Zone B" vertex="1">
+          <mxGeometry height="475" width="250" x="806" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F0FAF4;strokeColor=#28754E;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="Public subnet A | 10.0.1.0/24" vertex="1">
+          <mxGeometry height="190" width="550" x="222" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="pubB" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F0FAF4;strokeColor=#28754E;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="Public subnet B" vertex="1">
+          <mxGeometry height="190" width="216" x="823" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="reserve1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#28754E;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=center;verticalAlign=middle;dashed=1;" value="Dự phòng&lt;br&gt;10.0.2.0/24" vertex="1">
+          <mxGeometry height="65" width="173" x="845" y="187" as="geometry" />
+        </mxCell>
+        <mxCell id="priv" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDF5FE;strokeColor=#2563A6;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="198" width="550" x="222" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="privB" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDF5FE;strokeColor=#2563A6;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontStyle=1;" value="Private subnet B" vertex="1">
+          <mxGeometry height="198" width="216" x="823" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="reserve2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#2563A6;fontColor=#172D42;fontSize=15;strokeWidth=1.6;align=center;verticalAlign=middle;dashed=1;" value="Dự phòng RDS&lt;br&gt;10.0.12.0/24" vertex="1">
+          <mxGeometry height="70" width="173" x="845" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="priv-label" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDF5FE;strokeColor=#EDF5FE;fontColor=#172D42;fontSize=16;strokeWidth=1.6;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;" value="Private subnet A | 10.0.11.0/24" vertex="1">
+          <mxGeometry height="27" width="520" x="235" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#526779;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="Developer&lt;br&gt;CLI / Git" vertex="1">
+          <mxGeometry height="90" width="132" x="6" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#28754E;fontColor=#172D42;fontSize=15;strokeWidth=1.6;align=center;verticalAlign=middle;" value="IGW" vertex="1">
+          <mxGeometry height="50" width="85" x="172" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF3E6;strokeColor=#B96115;fontColor=#172D42;fontSize=18;strokeWidth=1.6;align=center;verticalAlign=middle;" value="EC2 • t3.micro (đề xuất)&lt;br&gt;Python CLI + Query Router&lt;br&gt;Connection pools • Migration • Benchmark&lt;br&gt;LabInstanceProfile" vertex="1">
+          <mxGeometry height="128" width="432" x="286" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#2563A6;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="Shard 1&lt;br&gt;RDS MySQL&lt;br&gt;db.t3.micro" vertex="1">
+          <mxGeometry height="101" width="160" x="242" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#2563A6;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="Shard 2&lt;br&gt;RDS MySQL&lt;br&gt;db.t3.micro" vertex="1">
+          <mxGeometry height="101" width="160" x="417" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=#2563A6;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;dashed=1;" value="Shard 3&lt;br&gt;RDS MySQL&lt;br&gt;Thêm tuần 3" vertex="1">
+          <mxGeometry height="101" width="160" x="592" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="secret" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF0EF;strokeColor=#B4473E;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="Secrets Manager&lt;br&gt;Credentials từng shard" vertex="1">
+          <mxGeometry height="80" width="250" x="210" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F2EBFA;strokeColor=#7750A2;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="CloudWatch&lt;br&gt;RDS metrics + logs ứng dụng" vertex="1">
+          <mxGeometry height="80" width="250" x="500" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="s3bucket" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF8EE;strokeColor=#28754E;fontColor=#172D42;fontSize=17;strokeWidth=1.6;align=center;verticalAlign=middle;" value="S3 (tùy chọn)&lt;br&gt;Lưu benchmark / evidence" vertex="1">
+          <mxGeometry height="80" width="250" x="790" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=white;strokeColor=white;fontColor=#172D42;fontSize=15;strokeWidth=1.6;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;" value="DB subnet group: private A + B | RDS SG: 3306 chỉ từ EC2 SG | Shard 3: tuần 3." vertex="1">
+          <mxGeometry height="30" width="850" x="204" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="i" edge="1" parent="1" source="client" style="edgeStyle=none;rounded=0;html=1;strokeColor=#28754E;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.5000;" target="igw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ii" edge="1" parent="1" source="igw" style="edgeStyle=none;rounded=0;html=1;strokeColor=#28754E;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.4766;" target="ec2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="ec2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563A6;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0.2454;exitY=1.0000;entryX=0.5000;entryY=0.0000;" target="s1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="392" y="330" />
+              <mxPoint x="322" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="ec2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563A6;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;entryX=0.5312;entryY=0.0000;" target="s2" value="TCP 3306">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="ec2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563A6;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=0.7546;exitY=1.0000;entryX=0.5000;entryY=0.0000;" target="s3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="612" y="330" />
+              <mxPoint x="672" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec" edge="1" parent="1" source="ec2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B4473E;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=0.0000;exitY=0.8203;entryX=0.5000;entryY=0.0000;" target="secret" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="269" y="264" />
+              <mxPoint x="269" y="305" />
+              <mxPoint x="195" y="305" />
+              <mxPoint x="195" y="610" />
+              <mxPoint x="335" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mon" edge="1" parent="1" source="s2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#7750A2;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;" target="cw" value="Metrics (các shard)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="497" y="605" />
+              <mxPoint x="625" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="upload" edge="1" parent="1" source="ec2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#28754E;fontColor=#526779;fontSize=14;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;exitX=1.0000;exitY=0.8125;entryX=0.5000;entryY=0.0000;" target="s3bucket" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="263" />
+              <mxPoint x="780" y="610" />
+              <mxPoint x="915" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
