@@ -5,6 +5,7 @@
 Đề tài môn Cloud Computing – HK1 2026–2027.
 
 GVHD: Huỳnh Xuân Phụng.
+
 SVTH: Hoàng Minh Nam, MSSV: 19110N2_01.
 
 ## Mục tiêu
