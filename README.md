@@ -32,6 +32,3 @@ GVHD: Huỳnh Xuân Phụng.
 | 2 | Triển khai EC2, RDS, dữ liệu và Query Router |
 | 3 | Resharding, bảo mật, monitoring và automation |
 | 4 | Benchmark, đánh giá và hoàn thiện báo cáo |
-
-
-- [Nhật ký làm việc](worklog/)
